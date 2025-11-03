@@ -9,7 +9,18 @@
 // getEmailDomain("t.mellink@novi.nl") geeft novi.nl
 // getEmailDomain("a.wiersma@outlook.com") geeft outlook.com
 
+console.log(`Opdracht 1`);
 
+function getEmailDomain(emailaddress) {
+    const indexOfAtSign = emailaddress.indexOf('@');
+    return emailaddress.substring(indexOfAtSign + 1);
+}
+
+const domain_001 = getEmailDomain(`n.eeken@novi-education.nl`);
+const domain_002 = getEmailDomain(`t.mellink@novi.nl`)
+const domain_003 = getEmailDomain(`a.wiersma@outlook.com`)
+
+console.log(domain_001, domain_002, domain_003);
 
 
 /* Opdracht  2 */
@@ -20,6 +31,25 @@
 // typeOfEmail("novi.nlaapjesk@outlook.com") geeft geeft "Extern" <-- deze moet het ook doen!
 // typeOfEmail("a.wiersma@outlook.com") geeft "Extern"
 
+console.log(` `);
+console.log(`Opdracht 2`);
+
+function typeOfEmail(emailaddress) {
+    if (getEmailDomain(emailaddress) === `novi-education.nl`) {
+        return `Student`;
+    } else if (getEmailDomain(emailaddress) === `novi.nl`) {
+        return `Medewerker`;
+    } else {
+        return `Extern`;
+    }
+}
+
+const type_001 = typeOfEmail(`n.eeken@novi-education.nl`);
+const type_002 = typeOfEmail(`t.mellink@novi.nl`);
+const type_003 = typeOfEmail(`novi.nlaapjesk@outlook.com`);
+const type_004 = typeOfEmail(`a.wiersma@outlook.com`);
+
+console.log(type_001, type_002, type_003, type_004);
 
 
 /* Opdracht  3 */
@@ -34,3 +64,27 @@
 // checkEmailValidity("n.eekenanovi.nl") geeft false - want geen @
 // checkEmailValidity("n.eeken@novinl.") geeft false - want de punt mag niet als laatst
 // checkEmailValidity("tessmellink@novi,nl") geeft false - want er staat een komma in
+
+console.log(` `);
+console.log(`Opdracht 3`);
+
+function checkEmailValidity(emailaddress) {
+    const containsAtSign = emailaddress.includes(`@`);
+    const containsComma = emailaddress.includes(`,`);
+    const indexOfLastDot = emailaddress.lastIndexOf(`.`);
+    const containsNoDotEnd = indexOfLastDot !== emailaddress.length - 1;
+
+    if (containsAtSign && !containsComma && containsNoDotEnd) {
+        return true;
+    } else {
+        return false;
+    }
+}
+
+const check_001 = checkEmailValidity("n.eeken@novi.nl");
+const check_002 = checkEmailValidity("tessmellink@novi.nl");
+const check_003 = checkEmailValidity("n.eekenanovi.nl");
+const check_004 = checkEmailValidity("n.eeken@novinl.");
+const check_005 = checkEmailValidity("tessmellink@novi,nl");
+
+console.log(check_001, check_002, check_003, check_004, check_005);

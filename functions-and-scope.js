@@ -16,6 +16,19 @@ const grades = [9, 8, 5, 7, 7, 4, 9, 8, 8, 3, 6, 8, 5, 6];
 
 // ---- Verwachte uitkomst: 6
 
+console.log(` `);
+console.log(`Opdracht 1a`);
+
+let cumLaudeCounter = 0;
+
+for (let i = 0; i < grades.length; i++) {
+    if (grades[i] >= 8) {
+        cumLaudeCounter = cumLaudeCounter + 1;
+    }
+}
+
+console.log(cumLaudeCounter);
+
 
 /*  1b: Omschrijven tot een herbruikbare functie   */
 // Schrijf een functie genaamd cumLaude, die een array van cijfers verwacht (zoals grades) en het aantal Cum laude studenten teruggeeft. Gebruik hiervoor jouw antwoord van 1a.
@@ -27,8 +40,24 @@ const grades = [9, 8, 5, 7, 7, 4, 9, 8, 8, 3, 6, 8, 5, 6];
 // cumLaude([6, 4, 5]) geeft 0
 // cumLaude([8, 9, 4, 6, 10]) geeft 3
 
+console.log(` `);
+console.log(`Opdracht 1b`);
 
+function cumLaude(gradesArray) {
+    let counter = 0;
+    for (let i = 0; i < gradesArray.length; i++) {
+        if (gradesArray[i] >= 8) {
+            counter = counter + 1;
+        }
+    }
+    return counter;
+}
 
+const cumLaudeDiploma_001 = cumLaude(grades);
+const cumLaudeDiploma_002 = cumLaude([6, 4, 5]);
+const cumLaudeDiploma_003 = cumLaude([8, 9, 4, 6, 10]);
+
+console.log(cumLaudeDiploma_001, cumLaudeDiploma_002, cumLaudeDiploma_003)
 
 /* Opdracht  2: Gemiddeld cijfer */
 
@@ -42,6 +71,17 @@ const grades = [9, 8, 5, 7, 7, 4, 9, 8, 8, 3, 6, 8, 5, 6];
 
 // ---- Verwachte uitkomst: 6.642857142857143
 
+console.log(` `);
+console.log(`Opdracht 2a`);
+
+let totalGrades = 0;
+
+for (let i = 0; i < grades.length; i++) {
+    totalGrades = totalGrades + grades[i];
+}
+
+console.log(totalGrades / grades.length);
+
 
 /* 2b: Omschrijven tot een herbruikbare functie */
 // Schrijf een functie genaamd averageGrade, die een array van cijfers verwacht (zoals grades) en het gemiddelde cijfer teruggeeft. Gebruik hiervoor jouw antwoord van 2a.
@@ -53,12 +93,32 @@ const grades = [9, 8, 5, 7, 7, 4, 9, 8, 8, 3, 6, 8, 5, 6];
 // averageGrade([6, 4, 5]) geeft 5
 // averageGrade([8, 9, 4, 6, 10]) geeft 7.4
 
+console.log(` `);
+console.log(`Opdracht 2b`);
+
+function averageGrade(gradesArray) {
+    let totalGrades = 0;
+    for (let i = 0; i < gradesArray.length; i++) {
+        totalGrades = totalGrades + gradesArray[i];
+    }
+    return totalGrades / gradesArray.length;
+}
+
+const averageGrades_001 = averageGrade(grades);
+const averageGrades_002 = averageGrade([6, 4, 5]);
+const averageGrades_003 = averageGrade([8, 9, 4, 6, 10]);
+
+console.log(averageGrades_001, averageGrades_002, averageGrades_003);
+
 
 /* 2c: Afronden op twee decimalen */
 // Zorg ervoor dat het gemiddelde cijfer dat wordt teruggegeven uit de functie netjes wordt afgerond op twee decimalen.
 // Tip: Google is your best friend!
 
+console.log(` `);
+console.log(`Opdracht 2c`);
 
+console.log(averageGrades_001.toFixed(2));
 
 
 /* Bonusopdracht: hoogste cijfer */
@@ -72,6 +132,19 @@ const grades = [9, 8, 5, 7, 7, 4, 9, 8, 8, 3, 6, 8, 5, 6];
 
 // ---- Verwachte uitkomst: 9
 
+console.log(` `);
+console.log(`Opdracht 3a`);
+
+let highest = 0;
+
+for (let i = 0; i < grades.length; i++) {
+    if (grades[i] > highest) {
+        highest = grades[i];
+    }
+}
+
+console.log(highest);
+
 
 /* 3b: Omschrijven tot een herbruikbare functie */
 // Schrijf een functie genaamd highestGrade, die een array van cijfers verwacht (zoals grades) en het hoogste cijfer teruggeeft. Gebruik hiervoor jouw antwoord van 3a.
@@ -82,3 +155,22 @@ const grades = [9, 8, 5, 7, 7, 4, 9, 8, 8, 3, 6, 8, 5, 6];
 // highestGrade(grades) geeft 9
 // highestGrade([6, 4, 5]) geeft 6
 // highestGrade([8, 9, 4, 6, 10]) geeft 10
+
+console.log(` `);
+console.log(`Opdracht 3b`);
+
+function highestGrade(gradesArray) {
+    let highest = 0;
+    for (let i = 0; i < gradesArray.length; i++) {
+        if (gradesArray[i] > highest) {
+            highest = gradesArray[i];
+        }
+    }
+    return highest;
+}
+
+const highestGrade_001 = highestGrade(grades);
+const highestGrade_002 = highestGrade([6, 4, 5]);
+const highestGrade_003 = highestGrade([8, 9, 4, 6, 10]);
+
+console.log(highestGrade_001, highestGrade_002, highestGrade_003);
